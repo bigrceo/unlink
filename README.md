@@ -25,6 +25,16 @@ HASHER=0xc378ae82c605137d4f7ec1ca9d9c917ad4f9fb50 VERIFIER=0x0bef8e24668df3ffdd1
 forge script script/Deploy.s.sol --rpc-url elysium --private-key $PRIVATE_KEY --broadcast
 ```
 
+## Deployed on Elysium (chain 99901)
+
+| Pool | Address |
+|---|---|
+| 1 HYPE | `0xb0400e784b0aa5Ad9920F29329717a4B16C25539` |
+| 10 HYPE | `0x1525E2B2dbd12a48838580E44edD27d98462ABe3` |
+| 100 HYPE | `0x0E9196e1a308F2Dbed4d0E92c6AD607AcE742Fe9` |
+| Poseidon hasher | `0xc378aE82C605137d4f7ec1Ca9D9C917ad4f9Fb50` |
+| Groth16 verifier | `0x0bEf8e24668DF3fFdD1fECd60848FD015B872cc7` |
+
 ## Site (`public/`)
 
 Static. `public/brand.js` holds the brand, pool addresses and CA. `public/zk/` holds the circuit (`withdraw.wasm`, `withdraw_final.zkey`) and the browser bundles built from `zk/`. Served by a Cloudflare Worker (`worker/`): `/api/relay` is an optional withdrawal relayer, off until the `RELAYER_KEY` and `POOLS` secrets are set.

@@ -11,9 +11,9 @@ window.BRAND={
   chain:{id:99901,name:'Elysium',rpc:'https://rpc.elysium.kinetiq.xyz'},
   /* Native HYPE pools. Empty address = not deployed yet. Filled by scripts/set-pools.sh after the deploy. */
   pools:[
-    {hype:1,address:'',fromBlock:0},
-    {hype:10,address:'',fromBlock:0},
-    {hype:100,address:'',fromBlock:0}
+    {hype:1,address:'0xb0400e784b0aa5Ad9920F29329717a4B16C25539',fromBlock:14774097},
+    {hype:10,address:'0x1525E2B2dbd12a48838580E44edD27d98462ABe3',fromBlock:14774097},
+    {hype:100,address:'0x0E9196e1a308F2Dbed4d0E92c6AD607AcE742Fe9',fromBlock:14774097}
   ]
 };
 window.BRAND.logo='<img class="logo" src="/logo.png" alt="" width="64" height="64">';
