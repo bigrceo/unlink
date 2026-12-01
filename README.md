@@ -27,7 +27,7 @@ forge script script/Deploy.s.sol --rpc-url elysium --private-key $PRIVATE_KEY --
 
 ## Site (`public/`)
 
-Static. `public/brand.js` holds the brand, pool addresses and CA. `public/zk/` holds the circuit (`withdraw.wasm`, `withdraw_final.zkey`) and the browser bundles built from `zk/`. `api/relay.js` is an optional withdrawal relayer (off until `RELAYER_KEY` and `POOLS` are set).
+Static. `public/brand.js` holds the brand, pool addresses and CA. `public/zk/` holds the circuit (`withdraw.wasm`, `withdraw_final.zkey`) and the browser bundles built from `zk/`. Served by a Cloudflare Worker (`worker/`): `/api/relay` is an optional withdrawal relayer, off until the `RELAYER_KEY` and `POOLS` secrets are set.
 
 `zk/e2e.mjs` runs deposit → tree → proof → withdraw against a local anvil.
 

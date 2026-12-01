@@ -2,6 +2,13 @@
   "name": "unlink-ely",
   "private": true,
   "type": "module",
-  "description": "UNLINK — zero-knowledge native HYPE pool on Elysium",
-  "dependencies": { "viem": "^2.57.14" }
+  "description": "UNLINK \u2014 zero-knowledge native HYPE pool on Elysium",
+  "dependencies": {
+    "viem": "^2.57.14"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "cd contracts && forge test"
+  }
 }
