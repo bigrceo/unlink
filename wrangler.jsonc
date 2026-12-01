@@ -4,5 +4,6 @@
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/api/*"], "html_handling": "auto-trailing-slash" },
   "workers_dev": true,
+  "routes": [{ "pattern": "unlinkhl.xyz", "custom_domain": true }, { "pattern": "www.unlinkhl.xyz", "custom_domain": true }],
   "observability": { "enabled": true }
 }
