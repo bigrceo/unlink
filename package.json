@@ -1,0 +1,7 @@
+{
+  "name": "unlink-ely",
+  "private": true,
+  "type": "module",
+  "description": "UNLINK — zero-knowledge native HYPE pool on Elysium",
+  "dependencies": { "viem": "^2.57.14" }
+}
