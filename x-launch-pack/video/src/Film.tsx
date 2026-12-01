@@ -1,6 +1,6 @@
 // UNLINK opener. Motion grammar from reference-motion-2: giant cropped type, pixel-block wipes, typed phrase with accent
 // word, card swarm with camera pull-back, dot matrix, flash cuts, logo lockup. Brand colors only, no sound.
-import { AbsoluteFill, Sequence, interpolate, useCurrentFrame, Easing } from "remotion";
+import { AbsoluteFill, Img, staticFile, Sequence, interpolate, useCurrentFrame, Easing } from "remotion";
 import { loadFont as headF } from "@remotion/google-fonts/SpaceGrotesk";
 import { loadFont as bodyF } from "@remotion/google-fonts/Inter";
 const { fontFamily: HEAD } = headF("normal", { weights: ["500", "700"] });
@@ -63,7 +63,7 @@ const Snap = ({ f }: any) => {
     {box("FRESH ADDRESS · NEW", "0x1d09…88b2", "Receives 10 HYPE", 1200 + t * 60, true)}
     <div style={{ position: "absolute", left: 720 - t * 60, top: 530, height: 6, width: interpolate(t, [0, 1], [480, 150]), background: LINE }} />
     <div style={{ position: "absolute", right: 720 - t * 60, top: 530, height: 6, width: interpolate(t, [0, 1], [480, 150]), background: BLUE }} />
-    <div style={{ position: "absolute", left: W / 2 - 60, top: 474, transform: `scale(${interpolate(f, [30, 50], [0.4, 1], { ...cl, easing: ease })})`, opacity: interpolate(f, [26, 40], [0, 1], cl) }}><Mark size={120} color={BLUE} t={t} sw={6} /></div>
+    
     <div style={{ position: "absolute", top: 760, width: W, textAlign: "center", fontFamily: HEAD, fontSize: 40, letterSpacing: 8, color: BLUE, opacity: interpolate(f, [46, 60], [0, 1], cl) }}>NO LINK ON-CHAIN</div>
   </>;
 };
@@ -87,7 +87,7 @@ const Ticket = ({ f }: any) => {
 const Lockup = ({ f, sub }: any) => (
   <AbsoluteFill style={{ background: BLUE, alignItems: "center", justifyContent: "center" }}>
     <div style={{ display: "flex", alignItems: "center", gap: 40, transform: `scale(${interpolate(f, [0, 24], [1.3, 1], { ...cl, easing: ease })})` }}>
-      <Mark size={220} t={interpolate(f, [6, 40], [0, 1], { ...cl, easing: ease })} sw={6} />
+      <Img src={staticFile("logo.png")} style={{ width: 240, height: 240, border: "3px solid #fff" }} />
       <span style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 200, color: "#fff", letterSpacing: -8 }}>unlink</span>
     </div>
     <div style={{ position: "absolute", top: H / 2 + 160, fontFamily: BODY, fontWeight: 500, fontSize: 40, color: "#fff", opacity: interpolate(f, [20, 40], [0, 1], cl) }}>{sub}</div>

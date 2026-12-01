@@ -2,7 +2,7 @@
 import { createPublicClient, http, parseAbi, parseAbiItem, formatEther, defineChain } from "/zk/viem.js";
 const B = window.BRAND;
 export const elysium = defineChain({ id: B.chain.id, name: B.chain.name, nativeCurrency: { name: "HYPE", symbol: "HYPE", decimals: 18 }, rpcUrls: { default: { http: [B.chain.rpc] } } });
-export const client = createPublicClient({ chain: elysium, transport: http(B.chain.rpc) });
+export const client = createPublicClient({ chain: elysium, transport: http(B.chain.rpc, { batch: { batchSize: 40 } }) });
 export const ABI = parseAbi([
   "function deposit(uint256 commitment) payable",
   "function withdraw(uint256[2] a, uint256[2][2] b, uint256[2] c, uint256 root, uint256 nullifierHash, address recipient, address relayer, uint256 fee)",

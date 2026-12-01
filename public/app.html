@@ -1,29 +1,29 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.svg"><meta name="theme-color" content="#05070D"><meta property="og:image" content="https://unlink.qubit-web.workers.dev/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://unlink.qubit-web.workers.dev/og.png"><link rel="stylesheet" href="/site.css"><title>UNLINK — Deposit and withdraw</title><meta name="description" content="Deposit HYPE into a private pool and withdraw it to a fresh address."></head><body><div class="shell">
-<header class="top"><a href="/" class="brand" aria-label="Home"></a><span class="crumb">Unlink · app</span><nav aria-label="Main"><a href="/app" aria-current="page">Unlink</a><a href="/#how">How</a><a href="/#pools">Pools</a></nav><span data-social></span></header>
-<main class="desk">
-<div class="term"><div class="tabs" role="tablist"><button role="tab" id="tD" aria-selected="true" aria-controls="pD">1 · Deposit</button><button role="tab" id="tW" aria-selected="false" aria-controls="pW">2 · Withdraw</button></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#06080F"><meta property="og:image" content="https://unlink.qubit-web.workers.dev/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://unlink.qubit-web.workers.dev/og.png"><link rel="stylesheet" href="/unlink.css?v=3"><title>UNLINK — Deposit and withdraw</title><meta name="description" content="Deposit HYPE into a private pool and withdraw it to a fresh address."></head><body>
+<header class="top"><div class="in"><a href="/" class="brand" aria-label="UNLINK home"></a><nav class="nav" aria-label="Main"><a href="/#feed">Live feed</a><a href="/#how">How it works</a><a href="/#pools">Pools</a><a href="/app" aria-current="page">Unlink</a></nav><div class="hr"><span data-social></span><a class="btn p" href="/app">Unlink a wallet</a></div></div></header>
+<main class="desk"><h1 data-cipher>Unlink <span class="v">a wallet.</span></h1><p class="sub">Deposit from the wallet everyone knows. Come back later with your note and withdraw to one nobody does.</p>
+<div class="card"><div class="tabs" role="tablist"><button role="tab" id="tD" aria-selected="true" aria-controls="pD">1 · Deposit</button><button role="tab" id="tW" aria-selected="false" aria-controls="pW">2 · Withdraw</button></div>
 <div class="pane" id="pD" role="tabpanel">
 <label class="f">Amount</label><div class="amounts" id="amounts"></div>
 <div class="row"><span>Your wallet</span><b id="who">Not connected</b></div>
 <div class="row"><span>Balance</span><b id="bal">—</b></div>
 <div class="row"><span>Deposits in this pool</span><b id="set">—</b></div>
-<p></p><button class="btn full" id="depBtn">Connect wallet</button>
-<div class="note" id="noteBox" hidden><p><b>Save this note now.</b> It is the only way to withdraw. It is not stored anywhere else.</p><code id="noteTxt"></code><button class="btn ghost" id="copyNote">Copy</button> <button class="btn ghost" id="dlNote">Download</button></div>
+<button class="btn p lg full" id="depBtn">Connect wallet</button>
+<div class="note" id="noteBox" hidden><p><b>Save this note now.</b> It is the only way to withdraw. It is not stored anywhere else.</p><code id="noteTxt"></code><button class="btn g" id="copyNote">Copy</button> <button class="btn g" id="dlNote">Download</button></div>
 <p class="status" id="depStatus" role="status"></p></div>
 <div class="pane" id="pW" role="tabpanel" hidden>
-<label class="f" for="noteIn">Your note</label><textarea class="in" id="noteIn" rows="3" placeholder="unlink-10-0x…"></textarea>
-<label class="f" for="toIn">Fresh address</label><input class="in" id="toIn" placeholder="0x… a wallet that never touched your old one" autocomplete="off">
+<label class="f" for="noteIn">Your note</label><textarea class="fld" id="noteIn" rows="3" placeholder="unlink-10-0x…"></textarea>
+<label class="f" for="toIn">Fresh address</label><input class="fld" id="toIn" placeholder="0x… a wallet that never touched your old one" autocomplete="off">
 <div class="row"><span>Pool</span><b id="wPool">—</b></div>
 <div class="row"><span>Note status</span><b id="wState">—</b></div>
 <div class="row"><span>Sent by</span><b id="wBy">—</b></div>
 <div class="row"><span>You receive</span><b id="wGet">—</b></div>
-<p></p><button class="btn full" id="wBtn" disabled>Withdraw</button>
+<button class="btn p lg full" id="wBtn" disabled>Withdraw</button>
 <p class="status" id="wStatus" role="status"></p></div></div>
-<div class="term"><div class="bar"><span>before you unlink</span><b>read once</b></div><ol class="rules">
+<div class="card"><h3>Before you unlink <em>read once</em></h3><ol class="rules">
 <li><b>Wait before you withdraw.</b> Let other deposits land in the pool first. Withdrawing a minute after depositing is easy to match by timing.</li>
 <li><b>Use a truly fresh address.</b> Never send from or to your old wallet afterwards.</li>
 <li><b>Gas.</b> With the relayer the fresh address needs no HYPE: a small fee is taken from the withdrawal. Without it you send the withdrawal from a wallet you pick, and that wallet becomes visible as the sender.</li>
 <li><b>Keep the note offline.</b> Anyone with the note can withdraw the HYPE.</li></ol>
-<table><thead><tr><th>Pool</th><th class="num">Deposits</th><th class="num">Last deposit</th></tr></thead><tbody id="sideRows"></tbody></table></div>
-</main><footer data-site></footer></div>
-<script src="/brand.js"></script><script type="module" src="/app.js"></script></body></html>
+<table class="feed"><thead><tr><th>Pool</th><th class="num">Deposits</th><th class="num">Last deposit</th></tr></thead><tbody id="sideRows"></tbody></table></div>
+</main><footer data-site></footer>
+<script src="/brand.js?v=4"></script><script src="/surface-motion.js?v=1"></script><script src="/fx.js?v=1"></script><script type="module" src="/app.js"></script></body></html>
