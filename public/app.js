@@ -1,4 +1,4 @@
-import { client, elysium, ABI, live, deposits, stats, fmt, ago } from "/pools.js";
+import { client, elysium, ABI, live, deposits, stats, fmt, ago } from "/pools.js?v=2";
 import { createWalletClient, custom, isAddress, getAddress, formatEther } from "/zk/viem.js";
 const $ = (id) => document.getElementById(id);
 const B = window.BRAND;
@@ -18,9 +18,9 @@ if (location.hash === "#withdraw") tab(true);
 $("amounts").innerHTML = B.pools.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${p === pick}">${p.hype}<small>HYPE</small></button>`).join("");
 $("amounts").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; pick = B.pools[b.dataset.i]; for (const x of $("amounts").children) x.setAttribute("aria-pressed", x === b); refresh(); };
 const side = $("sideRows");
-side.innerHTML = B.pools.map((p, i) => `<tr><td class="big">${p.hype} HYPE</td><td class="num" id="sd${i}">${p.address ? '<span class="skel"></span>' : "—"}</td><td class="num" id="sl${i}">${p.address ? '<span class="skel"></span>' : "opens at launch"}</td></tr>`).join("");
+side.innerHTML = B.pools.map((p, i) => `<tr><td>${p.hype} HYPE</td><td class="r" id="sd${i}"><span class="skel"></span></td><td class="r" id="sl${i}">${p.address ? `<a class="sig" href="${B.chain.explorer}/address/${p.address}?tab=contract" target="_blank" rel="noopener">${p.address.slice(0,6)}…${p.address.slice(-4)} ↗</a>` : "—"}</td></tr>`).join("");
 const counts = {};
-B.pools.forEach(async (p, i) => { if (!p.address) return; try { const s = await stats(p); counts[p.hype] = s.deposits; $("sd" + i).textContent = s.deposits; $("sl" + i).textContent = ago(s.last); refresh(); } catch { $("sd" + i).textContent = "—"; $("sl" + i).textContent = "rpc unavailable"; } });
+B.pools.forEach(async (p, i) => { if (!p.address) return; try { const s = await stats(p); counts[p.hype] = s.deposits; $("sd" + i).textContent = s.deposits; refresh(); } catch { $("sd" + i).textContent = "—"; } });
 
 // ---------- wallet
 async function connect() {

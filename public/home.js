@@ -1,4 +1,4 @@
-import { client, live, stats, fmt } from "/pools.js";
+import { client, live, stats, fmt } from "/pools.js?v=2";
 import { formatEther, isAddress, getAddress } from "/zk/viem.js";
 const $ = (id) => document.getElementById(id);
 const B = window.BRAND;
@@ -23,7 +23,7 @@ async function scan() {
 async function render() {
   if (!moves.length) return;
   $("chipN").textContent = moves.length;
-  $("moves").innerHTML = moves.slice(0, 12).map((m) => `<tr><td class="addr">${short(m.from)}</td><td class="addr">${short(m.to)}</td><td class="r">${hype(m.value)}</td><td class="r hide-s">${m.block.toLocaleString("en-US")}</td></tr>`).join("");
+  $("moves").innerHTML = moves.slice(0, 12).map((m) => `<tr><td class="a">${short(m.from)}</td><td class="a">${short(m.to)}</td><td class="r">${hype(m.value)}</td><td class="r hide-s">${m.block.toLocaleString("en-US")}</td></tr>`).join("");
   $("marq").innerHTML = [...moves.slice(0, 24), ...moves.slice(0, 24)].map((m) => `<span>${short(m.from)} → ${short(m.to)} <b>${hype(m.value)} HYPE</b></span>`).join("");
   const big = moves.reduce((a, b) => (b.value > a.value ? b : a));
   $("tw-from").textContent = short(big.from); $("tw-to").textContent = short(big.to);
@@ -34,19 +34,9 @@ async function render() {
 scan().catch(() => ($("marq").innerHTML = "<span>Elysium RPC unavailable right now</span>"));
 setInterval(() => scan().catch(() => {}), 15000);
 
-client.getBlockNumber().then((n) => ($("proof").innerHTML = `Elysium block <b>#${n.toLocaleString("en-US")}</b> · ${live().length ? "pools live on chain 99901" : "pools open at launch"} · proofs made in your browser`)).catch(() => ($("proof").textContent = ""));
-$("poolCards").innerHTML = B.pools.map((p, i) => `<div class="pool"><div class="big">${p.hype}<small>HYPE</small></div>${p.address ? `<a class="pa" href="${B.chain.explorer}/address/${p.address}?tab=contract" target="_blank" rel="noopener"><code>${p.address}</code><span>Verified source ↗</span></a>` : "<code>Deploys at launch</code>"}<div class="st"><span>Deposits</span><b id="pd${i}">${p.address ? '<span class="skel"></span>' : "—"}</b></div><div class="st"><span>HYPE held</span><b id="pb${i}">${p.address ? '<span class="skel"></span>' : "—"}</b></div></div>`).join("");
-B.pools.forEach(async (p, i) => { if (!p.address) return; try { const s = await stats(p); $("pd" + i).textContent = s.deposits; $("pb" + i).textContent = fmt(s.balance); } catch { $("pd" + i).textContent = "—"; } });
-
-$("chkF").onsubmit = async (e) => {
-  e.preventDefault();
-  const a = $("chkI").value.trim();
-  if (!isAddress(a)) { $("ck-l").textContent = "not an address"; return; }
-  const ad = getAddress(a);
-  for (const k of ["ck-n", "ck-b", "ck-s", "ck-l"]) $(k).innerHTML = '<span class="skel"></span>';
-  const [n, b] = await Promise.all([client.getTransactionCount({ address: ad }), client.getBalance({ address: ad })]);
-  const seen = moves.filter((m) => getAddress(m.from) === ad || getAddress(m.to) === ad).length;
-  $("ck-n").textContent = n.toLocaleString("en-US"); $("ck-b").textContent = hype(b) + " HYPE";
-  $("ck-s").textContent = seen ? `${seen} transfer${seen > 1 ? "s" : ""}` : "no";
-  $("ck-l").textContent = n > 0 ? "yes, by every one of them" : "not yet";
-};
+const tick = () => client.getBlockNumber().then((n) => ($("blk").textContent = "#" + n.toLocaleString("en-US"))).catch(() => {});
+tick(); setInterval(tick, 5000);
+const POOL_TXT = { 1: ["Starter", "Try it with the smallest note."], 10: ["Standard", "The default size for most wallets."], 100: ["Large", "For size. Wait longer for a bigger crowd."] };
+$("poolCards").innerHTML = B.pools.map((p, i) => `<div><div class="amt">${p.hype}<small>HYPE</small></div><h3>${POOL_TXT[p.hype][0]} pool</h3><p>${POOL_TXT[p.hype][1]}</p><a class="btn ${i === 1 ? "pri" : ""}" href="/app">Deposit ${p.hype} HYPE</a><ul><li><span>Contract</span><b>${p.address ? `<a href="${B.chain.explorer}/address/${p.address}?tab=contract" target="_blank" rel="noopener">${short(p.address)} ↗</a>` : "—"}</b></li><li><span>Source</span><b>verified</b></li><li><span>Deposits</span><b id="pd${i}"><span class="skel"></span></b></li><li><span>HYPE held</span><b id="pb${i}"><span class="skel"></span></b></li><li><span>Admin key</span><b>none</b></li></ul></div>`).join("");
+let tDep = 0, tBal = 0n, done = 0;
+B.pools.forEach(async (p, i) => { if (!p.address) return; try { const s = await stats(p); $("pd" + i).textContent = s.deposits; $("pb" + i).textContent = fmt(s.balance); tDep += s.deposits; tBal += s.balance; } catch { $("pd" + i).textContent = "—"; $("pb" + i).textContent = "—"; } if (++done === live().length) { $("st-dep").textContent = tDep; $("st-hype").textContent = fmt(tBal); } });
