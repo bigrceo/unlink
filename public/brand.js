@@ -2,7 +2,7 @@
 window.BRAND={
   name:'UNLINK',
   ticker:'UNLINK',
-  tagline:'Unlink your wallet.',
+  tagline:'Private HYPE on Elysium.',
   accent:'#2E5BFF',
   x:'https://x.com/unlinkhl',
   github:'https://github.com/bigrceo/unlink',
@@ -25,6 +25,7 @@ d.documentElement.style.setProperty('--signal',b.accent);
 const apply=()=>{
 for(const el of d.querySelectorAll('.brand'))if(!el.querySelector('.logo'))el.insertAdjacentHTML('afterbegin',b.logo);
 for(const el of d.querySelectorAll('[data-social]'))el.innerHTML=social();
+const ct=d.getElementById('caTop');if(ct&&b.ca){ct.innerHTML=`· CA: <b>${b.ca}</b>`;ct.hidden=false}
 const ca=b.ca?`CA: <span class="sf-ca">${b.ca}</span>`:'CA: coming soon';
 for(const el of d.querySelectorAll('footer[data-site]'))el.innerHTML=`<div class="sf-brand"><a href="/" class="brand sf-name" aria-label="Home">${b.logo}</a><p>${b.tagline} Deposit HYPE, withdraw it to a fresh address. Nothing on-chain links the two.</p></div><nav class="sf-links" aria-label="Footer"><a href="/app">Unlink</a><a href="/#how">How it works</a><a href="/#feed">Live HYPE feed</a><a href="/#pools">Pools</a><a href="${b.github}" target="_blank" rel="noopener">Source code</a></nav><div class="sf-social">${social()}</div><p class="sf-small"><span>${ca}</span><span>Data: Elysium RPC (chain 99901) · Hyperliquid API. Non-custodial, no admin key. Not financial advice.</span></p>`;
 };
