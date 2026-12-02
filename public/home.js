@@ -22,7 +22,6 @@ async function scan() {
 }
 async function render() {
   if (!moves.length) return;
-  $("chipN").textContent = moves.length;
   $("moves").innerHTML = moves.slice(0, 12).map((m) => `<tr><td class="a">${short(m.from)}</td><td class="a">${short(m.to)}</td><td class="r">${hype(m.value)}</td><td class="r hide-s">${m.block.toLocaleString("en-US")}</td></tr>`).join("");
   $("marq").innerHTML = [...moves.slice(0, 24), ...moves.slice(0, 24)].map((m) => `<span>${short(m.from)} → ${short(m.to)} <b>${hype(m.value)} HYPE</b></span>`).join("");
   const big = moves.reduce((a, b) => (b.value > a.value ? b : a));
@@ -34,8 +33,6 @@ async function render() {
 scan().catch(() => ($("marq").innerHTML = "<span>Elysium RPC unavailable right now</span>"));
 setInterval(() => scan().catch(() => {}), 15000);
 
-const tick = () => client.getBlockNumber().then((n) => ($("blk").textContent = "#" + n.toLocaleString("en-US"))).catch(() => {});
-tick(); setInterval(tick, 5000);
 const POOL_TXT = { 1: ["Starter", "Try it with the smallest note."], 10: ["Standard", "The default size for most wallets."], 100: ["Large", "For size. Wait longer for a bigger crowd."] };
 $("poolCards").innerHTML = B.pools.map((p, i) => `<div><div class="amt">${p.hype}<small>HYPE</small></div><h3>${POOL_TXT[p.hype][0]} pool</h3><p>${POOL_TXT[p.hype][1]}</p><a class="btn ${i === 1 ? "pri" : ""}" href="/app">Deposit ${p.hype} HYPE</a><ul><li><span>Contract</span><b>${p.address ? `<a href="${B.chain.explorer}/address/${p.address}?tab=contract" target="_blank" rel="noopener">${short(p.address)} ↗</a>` : "—"}</b></li><li><span>Source</span><b>verified</b></li><li><span>Deposits</span><b id="pd${i}"><span class="skel"></span></b></li><li><span>HYPE held</span><b id="pb${i}"><span class="skel"></span></b></li><li><span>Admin key</span><b>none</b></li></ul></div>`).join("");
 let tDep = 0, tBal = 0n, done = 0;
