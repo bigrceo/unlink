@@ -205,3 +205,6 @@ label.f{display:block;font:600 11px 'Space Grotesk';letter-spacing:.6px;text-tra
 .note{border:1px solid var(--signal);background:rgba(46,91,255,.08);padding:16px;margin-top:18px}.note p{margin:0 0 10px;font-size:13px;color:#c9d4ff}.note code{display:block;word-break:break-all;font:600 12px Inter;color:#fff;margin-bottom:12px}
 ol.rules{margin:0;padding:16px 18px 6px 36px;color:var(--muted);font-size:14px}ol.rules li{margin-bottom:10px}ol.rules b{color:var(--ink)}
 @media(max-width:900px){.desk{grid-template-columns:1fr}}
+.trust{position:relative;margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.trust a{color:var(--ink);border-bottom:1px solid var(--signal);padding-bottom:1px}.trust a:hover{color:var(--violet)}
+.pool a.pa{display:block}.pool a.pa span{display:inline-block;margin-top:8px;font-size:13px;color:var(--violet)}.pool a.pa:hover code{color:var(--ink)}

@@ -8,7 +8,7 @@ window.BRAND={
   github:'https://github.com/bigrceo/unlink',
   ca:'', /* set by scripts/set-ca.sh — empty shows "CA: coming soon" */
   montra:'',
-  chain:{id:99901,name:'Elysium',rpc:'https://rpc.elysium.kinetiq.xyz'},
+  chain:{id:99901,name:'Elysium',rpc:'https://rpc.elysium.kinetiq.xyz',explorer:'https://elysium.kinetiq.xyz/explorer'},
   /* Native HYPE pools. Empty address = not deployed yet. Filled by scripts/set-pools.sh after the deploy. */
   pools:[
     {hype:1,address:'0xb0400e784b0aa5Ad9920F29329717a4B16C25539',fromBlock:14774097},

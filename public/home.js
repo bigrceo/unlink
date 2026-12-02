@@ -35,7 +35,7 @@ scan().catch(() => ($("marq").innerHTML = "<span>Elysium RPC unavailable right n
 setInterval(() => scan().catch(() => {}), 15000);
 
 client.getBlockNumber().then((n) => ($("proof").innerHTML = `Elysium block <b>#${n.toLocaleString("en-US")}</b> · ${live().length ? "pools live on chain 99901" : "pools open at launch"} · proofs made in your browser`)).catch(() => ($("proof").textContent = ""));
-$("poolCards").innerHTML = B.pools.map((p, i) => `<div class="pool"><div class="big">${p.hype}<small>HYPE</small></div><code>${p.address || "Deploys at launch"}</code><div class="st"><span>Deposits</span><b id="pd${i}">${p.address ? '<span class="skel"></span>' : "—"}</b></div><div class="st"><span>HYPE held</span><b id="pb${i}">${p.address ? '<span class="skel"></span>' : "—"}</b></div></div>`).join("");
+$("poolCards").innerHTML = B.pools.map((p, i) => `<div class="pool"><div class="big">${p.hype}<small>HYPE</small></div>${p.address ? `<a class="pa" href="${B.chain.explorer}/address/${p.address}?tab=contract" target="_blank" rel="noopener"><code>${p.address}</code><span>Verified source ↗</span></a>` : "<code>Deploys at launch</code>"}<div class="st"><span>Deposits</span><b id="pd${i}">${p.address ? '<span class="skel"></span>' : "—"}</b></div><div class="st"><span>HYPE held</span><b id="pb${i}">${p.address ? '<span class="skel"></span>' : "—"}</b></div></div>`).join("");
 B.pools.forEach(async (p, i) => { if (!p.address) return; try { const s = await stats(p); $("pd" + i).textContent = s.deposits; $("pb" + i).textContent = fmt(s.balance); } catch { $("pd" + i).textContent = "—"; } });
 
 $("chkF").onsubmit = async (e) => {
