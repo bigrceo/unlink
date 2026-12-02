@@ -7,7 +7,7 @@ const hype = (v) => Number(formatEther(v)).toLocaleString("en-US", { maximumFrac
 let moves = [], px = 0;
 fetch("https://api.hyperliquid.xyz/info", { method: "POST", headers: { "content-type": "application/json" }, body: '{"type":"allMids"}' })
   .then((r) => r.json()).then((m) => { px = Number(m.HYPE); render(); }).catch(() => {});
-const usd = (v) => (px ? ` · $${Math.round(Number(formatEther(v)) * px).toLocaleString("en-US")}` : "");
+const usd = (v) => (px ? ` ($${Math.round(Number(formatEther(v)) * px).toLocaleString("en-US")})` : "");
 
 /** Native HYPE transfers in the latest ~60 s of Elysium blocks (blocks are ~0.1 s, so we sample every 5th). */
 async function scan() {
@@ -39,4 +39,4 @@ tick(); setInterval(tick, 5000);
 const POOL_TXT = { 1: ["Starter", "Try it with the smallest note."], 10: ["Standard", "The default size for most wallets."], 100: ["Large", "For size. Wait longer for a bigger crowd."] };
 $("poolCards").innerHTML = B.pools.map((p, i) => `<div><div class="amt">${p.hype}<small>HYPE</small></div><h3>${POOL_TXT[p.hype][0]} pool</h3><p>${POOL_TXT[p.hype][1]}</p><a class="btn ${i === 1 ? "pri" : ""}" href="/app">Deposit ${p.hype} HYPE</a><ul><li><span>Contract</span><b>${p.address ? `<a href="${B.chain.explorer}/address/${p.address}?tab=contract" target="_blank" rel="noopener">${short(p.address)} ↗</a>` : "—"}</b></li><li><span>Source</span><b>verified</b></li><li><span>Deposits</span><b id="pd${i}"><span class="skel"></span></b></li><li><span>HYPE held</span><b id="pb${i}"><span class="skel"></span></b></li><li><span>Admin key</span><b>none</b></li></ul></div>`).join("");
 let tDep = 0, tBal = 0n, done = 0;
-B.pools.forEach(async (p, i) => { if (!p.address) return; try { const s = await stats(p); $("pd" + i).textContent = s.deposits; $("pb" + i).textContent = fmt(s.balance); tDep += s.deposits; tBal += s.balance; } catch { $("pd" + i).textContent = "—"; $("pb" + i).textContent = "—"; } if (++done === live().length) { $("st-dep").textContent = tDep; $("st-hype").textContent = fmt(tBal); } });
+B.pools.forEach(async (p, i) => { if (!p.address) return; try { const s = await stats(p); $("pd" + i).textContent = s.deposits; $("pb" + i).textContent = fmt(s.balance); tDep += s.deposits; tBal += s.balance; } catch { $("pd" + i).textContent = "—"; $("pb" + i).textContent = "—"; } ++done; });

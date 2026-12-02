@@ -16,10 +16,10 @@
     const f = d.getElementById("foot");
     if (f) f.innerHTML = `<div class="fg"><div><a href="/" class="mark" aria-label="UNLINK home">${b.mark}</a><p>Private HYPE on Elysium. Deposit into a sealed note, withdraw to a fresh address. No link on-chain.</p><div class="soc" data-social>${social}</div></div>
 <div><h4>Product</h4><a href="/app">Deposit</a><a href="/app#withdraw">Withdraw</a><a href="/#feed">Live feed</a><a href="/#faq">FAQ</a></div>
-<div><h4>Contracts</h4>${b.pools.filter((p) => p.address).map((p) => `<a href="${ex(p.address)}" target="_blank" rel="noopener">${p.hype} HYPE pool · ${short(p.address)}</a>`).join("")}<a href="${ex("0x0bEf8e24668DF3fFdD1fECd60848FD015B872cc7")}" target="_blank" rel="noopener">ZK verifier · 0x0bEf…2cc7</a></div>
+<div><h4>Contracts</h4>${b.pools.filter((p) => p.address).map((p) => `<a href="${ex(p.address)}" target="_blank" rel="noopener">${p.hype} HYPE pool</a>`).join("")}<a href="${ex("0x0bEf8e24668DF3fFdD1fECd60848FD015B872cc7")}" target="_blank" rel="noopener">Proof verifier</a></div>
 <div><h4>Open source</h4><a href="${b.github}" target="_blank" rel="noopener">GitHub</a><a href="${b.github}/blob/main/contracts/src/UnlinkPool.sol" target="_blank" rel="noopener">UnlinkPool.sol</a><a href="${b.github}/blob/main/circuits/withdraw.circom" target="_blank" rel="noopener">withdraw.circom</a><a href="${b.github}/tree/main/contracts/test" target="_blank" rel="noopener">Tests</a></div></div>
 <div class="fb"><div><b>Zero-knowledge</b><span>Groth16 proof made in your browser</span></div><div><b>No admin key</b><span>No owner, no pause, no upgrade</span></div><div><b>Verified contracts</b><span>Source on the Elysium explorer</span></div></div>
-<div class="fl"><span>© 2026 UNLINK · Elysium (chain 99901). Not audited. Not financial advice.</span><span class="ca">${b.ca ? `CA <b>${b.ca}</b>` : "CA: coming soon"}</span></div>`;
+<div class="fl"><span>© 2026 UNLINK. Not audited, not financial advice.</span><span class="ca">${b.ca ? `CA <b>${b.ca}</b>` : "CA: coming soon"}</span></div>`;
     // scroll reveal
     const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }, { threshold: 0.12 });
     for (const el of d.querySelectorAll(".rv")) io.observe(el);
